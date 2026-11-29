@@ -1,17 +1,41 @@
+import Link from "next/link";
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
     <div className={styles.page}>
-      <main className={styles.main}>
-        <div className={styles.intro}>
-          <p className={styles.brand}>ICE</p>
-          <h1>Static site on GitHub Pages</h1>
-          <p>
-            Built with Next.js static export and deployed via GitHub Actions.
+      <section className={styles.hero} aria-label="Home">
+        <div className={styles.copy}>
+          <p className={styles.boot}>sys.boot // ice v0.1</p>
+          <h1 className={styles.brand}>ICE</h1>
+          <p className={styles.headline}>
+            Cold signals from a dark terminal.
           </p>
+          <p className={styles.support}>
+            Minimal notes, pixel chrome, and static pages that stay online.
+          </p>
+          <div className={styles.ctas}>
+            <Link href="/blog" className={styles.primary}>
+              open blog
+            </Link>
+            <span className={styles.cursor} aria-hidden="true" />
+          </div>
         </div>
-      </main>
+
+        <pre className={styles.screen} aria-hidden="true">
+{`┌────────────────────┐
+│  ICE TERMINAL  v1  │
+├────────────────────┤
+│  ░░██░░  FROST     │
+│  ██░░██  CORE      │
+│  ░░██░░  ONLINE    │
+│                    │
+│  temp: -12°C       │
+│  link: stable      │
+│  mode: static      │
+└────────────────────┘`}
+        </pre>
+      </section>
     </div>
   );
 }

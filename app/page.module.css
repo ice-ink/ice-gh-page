@@ -1,82 +1,135 @@
 .page {
-  --background: #fafafa;
-  --surface: #fff;
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  display: flex;
   flex: 1;
+  display: flex;
   flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
-.main {
-  display: flex;
-  flex: 1;
+  gap: var(--space-xl);
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  background-color: var(--surface);
-  padding: 120px 60px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+  min-height: calc(100vh - 4rem);
 }
 
-.intro {
+.copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  text-align: left;
-  gap: 16px;
+  gap: var(--space-sm);
+}
+
+.boot {
+  color: var(--fg-mute);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  animation: bootIn 0.5s ease-out both;
 }
 
 .brand {
-  font-family: var(--font-geist-mono);
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-pixel), monospace;
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  line-height: 1.15;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--accent);
+  text-shadow: 0 0 12px var(--glow);
+  animation: bootIn 0.6s ease-out 0.08s both, glowPulse 3.5s ease-in-out 0.8s infinite;
 }
 
-.intro h1 {
-  max-width: 420px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+.headline {
+  font-family: var(--font-pixel), monospace;
+  font-size: clamp(0.7rem, 2.2vw, 0.85rem);
+  line-height: 1.7;
+  color: var(--fg);
+  max-width: 18rem;
+  animation: bootIn 0.6s ease-out 0.16s both;
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+.support {
+  color: var(--fg-dim);
+  max-width: 22rem;
+  animation: bootIn 0.6s ease-out 0.24s both;
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  animation: bootIn 0.6s ease-out 0.32s both;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border: var(--pixel) solid var(--accent);
+  color: var(--bg);
+  background: var(--accent);
+  font-family: var(--font-terminal), monospace;
+  font-size: 1.2rem;
+  box-shadow: 4px 4px 0 var(--bg-panel-edge);
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primary:hover {
+  background: transparent;
+  color: var(--accent);
+  text-shadow: none;
+  box-shadow: 2px 2px 0 var(--bg-panel-edge);
+}
+
+.primary::before {
+  content: ">";
+}
+
+.cursor {
+  width: 0.65rem;
+  height: 1.15rem;
+  background: var(--accent-soft);
+  box-shadow: 0 0 8px rgba(125, 255, 212, 0.5);
+  animation: blink 1.05s step-end infinite;
+}
+
+.screen {
+  justify-self: end;
+  width: 100%;
+  max-width: 22rem;
+  margin: 0;
+  padding: var(--space-md);
+  background:
+    linear-gradient(160deg, rgba(61, 224, 255, 0.08), transparent 45%),
+    var(--bg-panel);
+  border: var(--pixel) solid var(--bg-panel-edge);
+  box-shadow:
+    0 0 0 var(--pixel) rgba(61, 224, 255, 0.15),
+    12px 12px 0 rgba(0, 0, 0, 0.45);
+  color: var(--accent-soft);
+  font-family: var(--font-terminal), monospace;
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  line-height: 1.35;
+  white-space: pre;
+  overflow-x: auto;
+  animation: bootIn 0.7s ease-out 0.2s both;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: var(--space-lg);
   }
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .page {
-    --background: #000;
-    --surface: #0a0a0a;
-    --text-primary: #ededed;
-    --text-secondary: #999;
+  .screen {
+    justify-self: stretch;
+    max-width: none;
   }
 }
